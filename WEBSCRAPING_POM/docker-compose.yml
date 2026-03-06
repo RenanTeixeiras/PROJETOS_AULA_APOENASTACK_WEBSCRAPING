@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: quotes_postgres
+    environment:
+      POSTGRES_DB: quotes_db
+      POSTGRES_USER: quotes_user
+      POSTGRES_PASSWORD: quotes_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata_quotes:/var/lib/postgresql/data
+
+volumes:
+  pgdata_quotes:
